@@ -17,7 +17,7 @@ describe("Stamp", async () => {
     const stamp = await viem.deployContract("Stamp");
     const h = sha256("hello quantum world");
     await viem.assertions.emit(stamp.write.stamp([h, "hello.txt"]), stamp, "Stamped");
-    const [stamper, time, blockNumber, label] = await stamp.read.lookup([h]);
+    const [stamper, time, blockNumber, label] = (await stamp.read.lookup([h])) as readonly [string, bigint, bigint, string];
     assert.equal(stamper.toLowerCase(), alice.account.address.toLowerCase());
     assert.ok(time > 0n);
     assert.ok(blockNumber > 0n);
@@ -27,7 +27,7 @@ describe("Stamp", async () => {
 
   it("returns the zero address for a hash that was never stamped", async () => {
     const stamp = await viem.deployContract("Stamp");
-    const [stamper, time] = await stamp.read.lookup([sha256("never")]);
+    const [stamper, time] = (await stamp.read.lookup([sha256("never")])) as readonly [string, bigint, bigint, string];
     assert.equal(stamper, ZERO_ADDR);
     assert.equal(time, 0n);
   });
@@ -41,7 +41,7 @@ describe("Stamp", async () => {
       stamp,
       "AlreadyStamped",
     );
-    const [stamper, , , label] = await stamp.read.lookup([h]);
+    const [stamper, , , label] = (await stamp.read.lookup([h])) as readonly [string, bigint, bigint, string];
     assert.equal(stamper.toLowerCase(), alice.account.address.toLowerCase());
     assert.equal(label, "first");
   });

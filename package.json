@@ -9,7 +9,9 @@
     "test": "hardhat test",
     "window": "tsx --env-file=.env scripts/window.ts",
     "deploy:testnet": "hardhat ignition deploy ignition/modules/Counter.ts --network qorechainTestnet",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "qstamp": "tsx --env-file=.env scripts/qstamp.ts",
+    "deploy:stamp": "hardhat ignition deploy ignition/modules/Stamp.ts --network qorechainTestnet"
   },
   "dependencies": {
     "@cosmjs/stargate": "^0.39.0",
