@@ -7,7 +7,7 @@ pragma solidity ^0.8.24;
 ///         stored. On QoreChain the stamping transaction is sent inside an EVM
 ///         authorisation window that was opened with a hybrid (secp256k1 +
 ///         ML-DSA-87) signature, so a stolen classical key alone cannot stamp
-///         in the owner's name.
+///         in the account's name.
 contract Stamp {
     struct Record {
         address stamper;

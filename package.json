@@ -1,14 +1,14 @@
 {
-  "name": "qday-demo",
+  "name": "qstamp",
   "version": "0.0.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
-  "description": "A Hardhat 3 project for the QoreChain EVM, with a helper that opens the EVM authorisation window.",
+  "description": "QStamp: post-quantum file timestamps on QoreChain. Stamp a file's SHA-256 from inside a hybrid-signed EVM window and check it later.",
   "scripts": {
     "build": "hardhat build",
     "test": "hardhat test",
     "window": "tsx --env-file=.env scripts/window.ts",
-    "deploy:testnet": "hardhat ignition deploy ignition/modules/Counter.ts --network qorechainTestnet",
     "typecheck": "tsc --noEmit",
     "qstamp": "tsx --env-file=.env scripts/qstamp.ts",
     "deploy:stamp": "hardhat ignition deploy ignition/modules/Stamp.ts --network qorechainTestnet"
